@@ -7,6 +7,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Review your selected terracotta products and proceed to checkout. CraftCapital — direct artisan procurement.">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <style>
     :root {
@@ -20,19 +21,10 @@
       --border: #DDDDE8;
     }
     body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--text); margin: 0; padding: 0; }
-    h1, h2, h3, h4, .logo { font-family: 'Playfair Display', Georgia, serif; }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', Georgia, serif; }
     .container { max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
 
     /* Navbar */
-    .navbar { background: var(--surface); padding: 1rem 0; box-shadow: 0 2px 12px rgba(26,39,68,0.08); position: sticky; top: 0; z-index: 100; }
-    .navbar .container { display: flex; justify-content: space-between; align-items: center; }
-    .logo { text-decoration: none; color: #1A2744; font-size: 1.5rem; font-weight: 700; }
-    .logo span { color: var(--secondary); }
-    .nav-links { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.5rem; }
-    .nav-links a { text-decoration: none; color: var(--text); font-weight: 500; }
-    .nav-actions { display: flex; align-items: center; gap: 1rem; }
-    .cart-icon { text-decoration: none; font-size: 1.25rem; position: relative; }
-    .cart-badge { position: absolute; top: -8px; right: -12px; background: #1A2744; color: white; font-size: 0.75rem; padding: 2px 6px; border-radius: 10px; font-weight: bold; display: none; }
     .btn { display: inline-block; padding: 0.75rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: 500; cursor: pointer; border: none; text-align: center; font-size: 1rem; transition: background 0.2s, transform 0.1s; }
     .btn:active { transform: scale(0.98); }
     .btn-primary { background: #1A2744; color: white; }
@@ -41,7 +33,6 @@
     .btn-outline:hover { background: #1A2744; color: white; }
     .btn-block { display: block; width: 100%; box-sizing: border-box; }
     .btn-sm { padding: 0.375rem 0.75rem; font-size: 0.875rem; }
-    .hamburger { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; }
 
     /* Cart Layout */
     .breadcrumb { margin: 2rem 0 1rem; color: var(--text-muted); font-size: 0.875rem; }
@@ -101,45 +92,40 @@
     @keyframes slideInRight { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: none; } }
 
     /* Footer */
-    .footer { background: #1A0F0A; color: #DDDDE8; padding: 4rem 0 2rem; margin-top: auto; }
-    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; }
-    .footer h3 { color: #1A2744; font-size: 1.5rem; margin-top: 0; }
-    .footer h4 { color: white; font-size: 1.1rem; margin-top: 0; }
-    .footer ul { list-style: none; padding: 0; margin: 0; }
-    .footer a { color: #DDDDE8; text-decoration: none; }
 
     @media (max-width: 900px) {
       #cart-layout { flex-direction: column; }
       .cart-items, .order-summary { flex: auto; }
       .order-summary { position: static; }
     }
-    @media (max-width: 600px) {
-      .footer-grid { grid-template-columns: 1fr 1fr; }
-      .nav-links { display: none; }
-      .hamburger { display: block; }
-      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: white; padding: 1rem; box-shadow: 0 4px 12px rgba(0,0,0,0.1); z-index: 99; }
-    }
   </style>
 </head>
 <body>
 
+<!-- TOP BAR -->
+<div class="topbar">
+  <span>Your weekly guide to West Bengal's terracotta crafts &nbsp;·&nbsp; Direct Artisan Payouts &nbsp;·&nbsp; Institutional Sourcing</span>
+  <a href="marketplace.html" style="color:#1A2744;font-weight:600;">View in Marketplace →</a>
+</div>
+
+<!-- NAVBAR -->
 <nav class="navbar">
   <div class="container">
     <a href="index.html" class="logo">Craft<span>Capital</span></a>
-    <ul class="nav-links">
+    <ul class="nav-links" id="navLinks">
       <li><a href="index.html">Home</a></li>
+      <li><a href="digest-archive.html">Archive</a></li>
       <li><a href="marketplace.html">Marketplace</a></li>
       <li><a href="artisans.html">Artisans</a></li>
-      <li><a href="digest.html">Craft Weekly</a></li>
       <li><a href="how-it-works.html">How It Works</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
     <div class="nav-actions">
-      <a href="cart.html" class="cart-icon" aria-label="View cart">🛒 <span class="cart-badge" id="cartBadge">0</span></a>
-      <a href="login.html" class="btn btn-primary btn-sm" style="padding: 0.375rem 0.75rem;">Login</a>
-      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <a href="cart.html" class="cart-icon">🛒 <span class="cart-badge" id="cartBadge">0</span></a>
+      <a href="login.html" class="btn btn-primary btn-sm">Login</a>
     </div>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">☰</button>
   </div>
 </nav>
 
@@ -221,17 +207,40 @@
     <div class="footer-grid">
       <div>
         <h3>Craft<span>Capital</span></h3>
-        <p>Connecting West Bengal's terracotta artisans with institutional buyers.</p>
+        <p>Verified B2B social commerce marketplace connecting West Bengal's terracotta artisans directly with institutional buyers. Zero middlemen.</p>
+        <p>📍 Kolkata, West Bengal · India</p>
       </div>
       <div>
         <h4>Marketplace</h4>
-        <ul><li><a href="marketplace.html">Browse Products</a></li><li><a href="cart.html">My Cart</a></li></ul>
+        <ul>
+          <li><a href="marketplace.html">Browse Products</a></li>
+          <li><a href="artisans.html">Artisan Directory</a></li>
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="cart.html">My Cart</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Craft Weekly</h4>
+        <ul>
+          <li><a href="index.html">Latest Issue #12</a></li>
+          <li><a href="digest-archive.html">Digest Archive</a></li>
+          <li><a href="digest-issue.html">Featured Editorial</a></li>
+        </ul>
       </div>
       <div>
         <h4>Company</h4>
-        <ul><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li></ul>
-        <p style="margin-top:1rem">© 2026 CraftCapital.</p>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact & RFQs</a></li>
+          <li><a href="login.html">Buyer Login</a></li>
+          <li><a href="credits.html">Photo Credits</a></li>
+        </ul>
+        <p style="margin-top:1rem;">© 2026 CraftCapital. All rights reserved.</p>
       </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CraftCapital · Kolkata, India</span>
+      <span>Made with ♥ for West Bengal's artisan clusters</span>
     </div>
   </div>
 </footer>

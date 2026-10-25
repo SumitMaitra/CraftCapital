@@ -3,25 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kolkata Craft Weekly — Bengal Terracotta & Clay Craft Digest | CraftCapital</title>
-  <meta name="description" content="Kolkata Craft Weekly: curated weekly digest covering Bengal terracotta news, artisan success stories, cluster policy updates, and institutional sourcing drops from Panchmura and Krishnanagar.">
+  <title>Kolkata Craft Weekly – Bengal Craft News | CraftCapital</title>
+  <meta name="description" content="Kolkata Craft Weekly: Bengal terracotta news, artisan stories, handicraft fairs in Kolkata and weekly sourcing drops from Panchmura and Krishnanagar.">
   <meta name="keywords" content="Kolkata Craft Weekly, Bengal terracotta digest, craft news West Bengal, artisan stories Kolkata, handicraft industry newsletter India, Panchmura news, Krishnanagar craft">
   <meta name="author" content="CraftCapital">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://sumitmaitra.github.io/CraftCapital/digest.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Kolkata Craft Weekly — Bengal Terracotta Digest | CraftCapital">
-  <meta property="og:description" content="Weekly curated digest: terracotta news, artisan stories, cluster updates, and B2B sourcing drops.">
+  <meta property="og:title" content="Kolkata Craft Weekly – Bengal Craft News | CraftCapital">
+  <meta property="og:description" content="Kolkata Craft Weekly: Bengal terracotta news, artisan stories, handicraft fairs in Kolkata and weekly sourcing drops from Panchmura and Krishnanagar.">
   <meta property="og:url" content="https://sumitmaitra.github.io/CraftCapital/digest.html">
   <meta property="og:image" content="https://sumitmaitra.github.io/CraftCapital/images/bengal_fair.jpg">
   <meta property="og:site_name" content="CraftCapital">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Kolkata Craft Weekly | Bengal Terracotta Digest">
-  <meta name="twitter:description" content="Weekly Bengal craft news, artisan stories and B2B sourcing drops.">
+  <meta name="twitter:title" content="Kolkata Craft Weekly – Bengal Craft News | CraftCapital">
+  <meta name="twitter:description" content="Kolkata Craft Weekly: Bengal terracotta news, artisan stories, handicraft fairs in Kolkata and weekly sourcing drops from Panchmura and Krishnanagar.">
   <meta name="twitter:image" content="https://sumitmaitra.github.io/CraftCapital/images/bengal_fair.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <style>
     :root {
@@ -50,24 +51,12 @@
     .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
     
     /* Nav Styles */
-    .navbar { background-color: var(--surface); border-bottom: 1px solid var(--border); padding: 1rem 0; position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow); }
-    .navbar .container { display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--text); }
-    .logo span { color: #1A2744; }
-    .nav-links { list-style: none; margin: 0; padding: 0; }
-    .nav-links a { color: var(--text); font-weight: 500; transition: color 0.3s; }
-    .nav-links a:hover { color: #1A2744; }
-    .nav-actions { display: flex; align-items: center; gap: 1rem; }
     .btn { display: inline-block; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; text-align: center; cursor: pointer; border: none; transition: background-color 0.3s; text-decoration: none; }
     .btn-primary { background-color: #1A2744; color: var(--surface); }
     .btn-primary:hover { background-color: var(--secondary); }
     .btn-outline { background-color: transparent; border: 1px solid #1A2744; color: #1A2744; }
     .btn-outline:hover { background-color: #1A2744; color: var(--surface); }
     .btn-sm { padding: 0.5rem 1rem; font-size: 0.875rem; }
-    .cart-icon { position: relative; font-size: 1.25rem; text-decoration: none; }
-    .cart-badge { position: absolute; top: -8px; right: -8px; background-color: #1A2744; color: white; font-size: 0.75rem; border-radius: 50%; padding: 0.15rem 0.4rem; font-weight: bold; }
-    .hamburger { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #1A2744; }
-    @media (max-width: 768px) { .hamburger { display: block !important; } }
 
     /* Digest specific styles */
     .hero { background-color: var(--surface); padding: 4rem 0; border-bottom: 1px solid var(--border); text-align: center; }
@@ -104,27 +93,31 @@
     .benefit-icon { font-size: 2.5rem; margin-bottom: 1rem; color: #1A2744; }
     
     /* Footer Styles */
-    .footer { background-color: var(--surface); border-top: 1px solid var(--border); padding: 4rem 0 2rem; margin-top: 4rem; }
-    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; }
-    .footer h3 { color: #1A2744; margin-bottom: 1rem; }
-    .footer h4 { margin-bottom: 1rem; }
-    .footer ul { list-style: none; padding: 0; margin: 0; }
-    .footer ul li { margin-bottom: 0.5rem; }
-    .footer ul a { color: var(--text-muted); }
-    .footer ul a:hover { color: #1A2744; }
-    .footer p { color: var(--text-muted); }
+  
+    .past-issue-img { position: relative; padding: 0; overflow: hidden; }
+    .past-issue-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+    .past-issue-card:hover .past-issue-img img { transform: scale(1.04); }
+    .photo-credit { position: absolute; right: 0; bottom: 0; background: rgba(17,28,54,0.75); color: #fff; font-size: 0.65rem; line-height: 1.4; padding: 2px 8px; border-top-left-radius: 6px; }
+    .photo-credit a { color: #fff; text-decoration: underline; }
   </style>
 </head>
 <body>
 
+<!-- TOP BAR -->
+<div class="topbar">
+  <span>Your weekly guide to West Bengal's terracotta crafts &nbsp;·&nbsp; Direct Artisan Payouts &nbsp;·&nbsp; Institutional Sourcing</span>
+  <a href="marketplace.html" style="color:#1A2744;font-weight:600;">View in Marketplace →</a>
+</div>
+
+<!-- NAVBAR -->
 <nav class="navbar">
   <div class="container">
     <a href="index.html" class="logo">Craft<span>Capital</span></a>
-    <ul class="nav-links">
+    <ul class="nav-links" id="navLinks">
       <li><a href="index.html">Home</a></li>
+      <li><a href="digest-archive.html" class="active">Archive</a></li>
       <li><a href="marketplace.html">Marketplace</a></li>
       <li><a href="artisans.html">Artisans</a></li>
-      <li><a href="digest.html">Craft Weekly</a></li>
       <li><a href="how-it-works.html">How It Works</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="contact.html">Contact</a></li>
@@ -133,7 +126,7 @@
       <a href="cart.html" class="cart-icon">🛒 <span class="cart-badge" id="cartBadge">0</span></a>
       <a href="login.html" class="btn btn-primary btn-sm">Login</a>
     </div>
-    <button class="hamburger" id="hamburger">☰</button>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">☰</button>
   </div>
 </nav>
 
@@ -143,7 +136,7 @@
       <span>Issue #12</span>
       <span>August 25, 2026</span>
     </div>
-    <h1 class="hero-masthead">CraftCapital Weekly</h1>
+    <h1 class="hero-masthead">Kolkata Craft Weekly</h1>
     <p class="hero-tagline">Your weekly window into West Bengal's terracotta craft world. Free. Curated. For institutional buyers.</p>
   </div>
 </header>
@@ -151,7 +144,7 @@
 <section class="current-issue">
   <div class="container">
     <div class="issue-card">
-      <div class="issue-image">🐴</div>
+      <div class="issue-image" style="padding:0;overflow:hidden;"><img width="1200" height="896" style="width:100%;height:100%;object-fit:cover;display:block;" decoding="async" src="images/panchmura_horse.jpg" alt="Panchmura terracotta horse, cover story of Issue #12"></div>
       <div class="issue-content">
         <span class="past-issue-meta" style="color: #1A2744; display:block; margin-bottom: 0.5rem;">LATEST ISSUE</span>
         <h2>The Horse That Conquered Tokyo: How Panchmura's Bishnupur Horses Found a New Market</h2>
@@ -234,31 +227,36 @@
     <div class="grid-3">
       <!-- Card 1 -->
       <div class="past-issue-card">
-        <div class="past-issue-img" style="background: #DDDDE8;">🎎</div>
+        <div class="past-issue-img"><img width="1200" height="896" decoding="async" loading="lazy" src="images/clay_figurines.jpg" alt="Krishnanagar clay dolls"></div>
         <div class="past-issue-content">
           <div class="past-issue-meta">Issue #11 — Aug 18, 2026</div>
           <h4>Krishnanagar's Clay Dolls: A 400-Year Legacy Finding New Buyers</h4>
-          <a href="digest-issue.html" style="font-weight: 600;">Read Issue →</a>
+          <a href="digest-issue-11.html" style="font-weight: 600;">Read Issue →</a>
         </div>
       </div>
       <!-- Card 2 -->
       <div class="past-issue-card">
-        <div class="past-issue-img" style="background: #F5C518;">🪔</div>
+        <div class="past-issue-img"><img width="900" height="675" decoding="async" loading="lazy" src="images/diya_lamp.jpg" alt="Lit clay diya lamps for Diwali"><span class="photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Diya_Lamp.jpg" target="_blank" rel="noopener">Ara Basu</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></div>
         <div class="past-issue-content">
           <div class="past-issue-meta">Issue #10 — Aug 11, 2026</div>
           <h4>Diwali 2026: Pre-Order Guide for Corporate Gifting Managers</h4>
-          <a href="digest-issue.html" style="font-weight: 600;">Read Issue →</a>
+          <a href="digest-issue-10.html" style="font-weight: 600;">Read Issue →</a>
         </div>
       </div>
       <!-- Card 3 -->
       <div class="past-issue-card">
-        <div class="past-issue-img" style="background: #1A2744; color: white;">🤝</div>
+        <div class="past-issue-img"><img width="900" height="506" decoding="async" loading="lazy" src="images/kulhar_making.jpg" alt="Freshly made clay cups drying at a rural pottery"><span class="photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Kulhar-manufacturing.JPG" target="_blank" rel="noopener">Shantanu.parc</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></span></div>
         <div class="past-issue-content">
           <div class="past-issue-meta">Issue #09 — Aug 4, 2026</div>
           <h4>Inside a Panchmura SHG: How Cooperatives Are Changing Artisan Income</h4>
-          <a href="digest-issue.html" style="font-weight: 600;">Read Issue →</a>
+          <a href="digest-issue-09.html" style="font-weight: 600;">Read Issue →</a>
         </div>
       </div>
+    </div>
+
+    <div style="margin-top: 2.5rem; padding: 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px;">
+      <h3 style="margin: 0 0 0.5rem;">Décor Guides</h3>
+      <p style="margin: 0;">New: <a href="craft-ideas-wall-hanging.html" style="font-weight: 600;">7 terracotta craft ideas for wall hanging</a>, from carved Bankura terracotta panels to clay wind chimes and Krishnanagar clay doll shadow boxes.</p>
     </div>
   </div>
 </section>
@@ -268,22 +266,40 @@
     <div class="footer-grid">
       <div>
         <h3>Craft<span>Capital</span></h3>
-        <p>Connecting West Bengal's terracotta artisans with institutional buyers. Verified. Curated. Direct.</p>
-        <p>📍 Kolkata, West Bengal</p>
+        <p>Verified B2B social commerce marketplace connecting West Bengal's terracotta artisans directly with institutional buyers. Zero middlemen.</p>
+        <p>📍 Kolkata, West Bengal · India</p>
       </div>
       <div>
         <h4>Marketplace</h4>
-        <ul><li><a href="marketplace.html">Browse Products</a></li><li><a href="artisans.html">Artisan Directory</a></li><li><a href="how-it-works.html">How It Works</a></li></ul>
+        <ul>
+          <li><a href="marketplace.html">Browse Products</a></li>
+          <li><a href="artisans.html">Artisan Directory</a></li>
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="cart.html">My Cart</a></li>
+        </ul>
       </div>
       <div>
-        <h4>CraftCapital Weekly</h4>
-        <ul><li><a href="digest.html">Latest Issue</a></li><li><a href="digest-archive.html">Archive</a></li></ul>
+        <h4>Craft Weekly</h4>
+        <ul>
+          <li><a href="index.html">Latest Issue #12</a></li>
+          <li><a href="digest-archive.html">Digest Archive</a></li>
+          <li><a href="digest-issue.html">Featured Editorial</a></li>
+        </ul>
       </div>
       <div>
         <h4>Company</h4>
-        <ul><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li><li><a href="login.html">Buyer Login</a></li></ul>
-        <p style="margin-top:1rem">© 2026 CraftCapital. All rights reserved.</p>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact & RFQs</a></li>
+          <li><a href="login.html">Buyer Login</a></li>
+          <li><a href="credits.html">Photo Credits</a></li>
+        </ul>
+        <p style="margin-top:1rem;">© 2026 CraftCapital. All rights reserved.</p>
       </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CraftCapital · Kolkata, India</span>
+      <span>Made with ♥ for West Bengal's artisan clusters</span>
     </div>
   </div>
 </footer>

@@ -17,7 +17,7 @@
   --cream-dark:  #EDEAE3;        /* Card borders / section dividers */
   --text-dark:   #1A1A2E;        /* Near-black body text */
   --text-mid:    #4A4A6A;        /* Muted body text */
-  --text-light:  #8A8AAA;        /* Placeholder / caption text */
+  --text-light:  #6A6A88;        /* Placeholder / caption text */
   --border:      #DDDDE8;        /* Light borders */
   --success:     #1A7A4A;
   --error:       #C0392B;
@@ -157,15 +157,46 @@ p:last-child { margin-bottom: 0; }
    NAVBAR — TOP INFO BAR + MAIN NAV
    ============================================================ */
 .topbar {
-  background: var(--cream-dark);
+  background: #F0EEE8;
   border-bottom: 1px solid var(--border);
-  padding: 0.35rem var(--sp-lg);
-  font-size: 0.78rem;
+  padding: 0.4rem var(--sp-lg);
+  font-size: 0.8rem;
   color: var(--text-mid);
+  font-family: var(--font-body);
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
+
+/* Shared header/footer: identical on every page, whatever a page's own
+   <style> block sets for .container, headings, links or lists. */
+.navbar .container,
+.footer .container {
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding: 0 var(--sp-lg);
+  text-align: left;
+}
+.topbar, .navbar, .footer { font-family: var(--font-body); line-height: 1.6; }
+.navbar .nav-actions .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.6;
+  border: 2px solid var(--navy);
+  border-radius: var(--r-sm);
+  background: var(--navy);
+  color: var(--white);
+  box-shadow: none;
+  white-space: nowrap;
+}
+.nav-links, .footer ul { list-style: none; margin: 0; padding: 0; }
+.footer h4, .footer p, .footer ul li a { font-family: var(--font-body); }
+.footer h3 { font-family: var(--font-heading); }
 
 .navbar {
   background: var(--white);
@@ -1151,7 +1182,7 @@ p:last-child { margin-bottom: 0; }
   align-items: center;
   justify-content: space-between;
   font-size: 0.78rem;
-  color: rgba(255,255,255,0.4);
+  color: rgba(255,255,255,0.65);
 }
 
 .footer-socials { display: flex; gap: var(--sp-sm); align-items: center; }
@@ -1189,6 +1220,16 @@ p:last-child { margin-bottom: 0; }
 .breadcrumb a { color: rgba(255,255,255,0.6); }
 .breadcrumb a:hover { color: var(--yellow); }
 .breadcrumb span { color: rgba(255,255,255,0.4); }
+
+/* Breadcrumbs placed on the light page background (articles, events, stories) */
+.container > .breadcrumb { color: var(--text-mid); }
+.container > .breadcrumb a { color: var(--navy); }
+.container > .breadcrumb a:hover { color: #8A6200; }
+
+/* Paragraphs inside dark panels: the global p colour is too dark there */
+.procurement-box p, .cta-section p, .subscribe-section p,
+.market-cta-inner p, .page-hero p, .masthead p { color: rgba(255,255,255,0.85); }
+.procurement-box h4 { color: var(--white); }
 
 /* ============================================================
    STAT BAR
@@ -1410,6 +1451,95 @@ p:last-child { margin-bottom: 0; }
   /* --- Product page --- */
   .product-layout { grid-template-columns: 1fr; }
   .product-gallery-img { height: 280px; }
+}
+
+/* ============================================================
+   RESPONSIVE — PAGE-LEVEL OVERRIDES (≤ 768px)
+   Many pages define their own multi-column grids in an inline
+   <style> block that loads after this file; !important is needed
+   so the mobile layout wins.
+   ============================================================ */
+@media (max-width: 768px) {
+  body { overflow-x: clip; }
+  img, video { max-width: 100%; }
+
+  /* Navbar: keep logo + cart + login + hamburger inside 375px */
+  .navbar .container { gap: var(--sp-sm); }
+  .logo { font-size: 1.1rem !important; white-space: nowrap; }
+  .nav-actions { gap: var(--sp-sm) !important; flex-shrink: 0; }
+  .nav-actions .btn-sm { padding: 0.35rem 0.75rem !important; font-size: 0.8rem !important; }
+
+  /* Two-to-four column page grids → single column */
+  .grid-2, .grid-3, .grid, .contact-grid, .fast-track-grid, .procurement-list,
+  .footer-grid, .clusters-info, .profile-layout, .archive-layout, .issue-card,
+  .product-layout, .event-hero-grid, .event-content-layout, .flow-grid,
+  .action-buttons, .form-grid, .summary-grid {
+    grid-template-columns: 1fr !important;
+    gap: var(--sp-lg) !important;
+  }
+  .contact-grid > *, .profile-layout > *, .archive-layout > *, .product-layout > * { min-width: 0; }
+  .info-text p { overflow-wrap: anywhere; }
+  .page-header { flex-wrap: wrap; gap: var(--sp-sm); }
+  .benefits-grid, .products-grid, .product-grid { grid-template-columns: repeat(2, 1fr) !important; gap: var(--sp-md) !important; }
+  .issue-image { min-height: 200px !important; }
+
+  /* Flex rows that need to wrap or stack */
+  .profile-header, .artisan-spotlight { flex-direction: column !important; text-align: center; gap: var(--sp-lg) !important; }
+  .profile-avatar { width: 130px !important; height: 130px !important; }
+  .profile-title h1 { flex-wrap: wrap; justify-content: center; }
+  .stats-bar, .filter-bar, .story-buy-actions { flex-wrap: wrap !important; gap: var(--sp-md) !important; }
+  .search-bar, .subscribe-form { flex-direction: column !important; }
+  .tabs-nav { flex-wrap: wrap; gap: 0.25rem 1.25rem !important; }
+  .tab-btn { font-size: 0.95rem !important; padding: 0.6rem 0 !important; }
+
+  /* Checkout progress bar */
+  .progress-bar { flex-wrap: wrap; gap: var(--sp-sm); padding: 1rem var(--sp-md) !important; }
+  .progress-bar .step { font-size: 0.8rem !important; }
+  .progress-bar .step-line { width: 16px !important; margin: 0 !important; }
+
+  /* Long button labels must wrap instead of pushing the page wider */
+  .btn, .btn-lg { white-space: normal !important; text-align: center; max-width: 100%; }
+
+  /* Oversized headings */
+  .page-hero h1 { font-size: 28px !important; }
+  .hero h1, .profile-title h1 { font-size: 2rem !important; }
+  .masthead-title, .hero-masthead { font-size: 2.2rem !important; }
+  h1, h2, h3 { overflow-wrap: break-word; }
+}
+
+@media (max-width: 480px) {
+  .benefits-grid, .products-grid, .product-grid { grid-template-columns: 1fr !important; }
+}
+
+/* ============================================================
+   BACK TO TOP BUTTON (created by js/main.js)
+   ============================================================ */
+.back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1000;
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: var(--r-full);
+  background: var(--navy);
+  color: var(--yellow);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity var(--t-normal), transform var(--t-normal), visibility var(--t-normal), background var(--t-fast);
+}
+.back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+.back-to-top:hover { background: var(--navy-light); }
+.back-to-top:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+@media (max-width: 480px) {
+  .back-to-top { right: 14px; bottom: 14px; width: 42px; height: 42px; }
 }
 
 @media (max-width: 480px) {

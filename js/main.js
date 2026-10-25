@@ -19,6 +19,26 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Back to Top button (injected on every page)
+  const backToTop = document.createElement('button');
+  backToTop.type = 'button';
+  backToTop.className = 'back-to-top';
+  backToTop.setAttribute('aria-label', 'Back to top');
+  backToTop.title = 'Back to top';
+  backToTop.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5l-7 7 1.4 1.4L11 8.8V20h2V8.8l4.6 4.6L19 12z" fill="currentColor"/></svg>';
+  document.body.appendChild(backToTop);
+
+  const toggleBackToTop = () => {
+    backToTop.classList.toggle('show', window.scrollY > 400);
+  };
+  window.addEventListener('scroll', toggleBackToTop, { passive: true });
+  toggleBackToTop();
+
+  backToTop.addEventListener('click', () => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+
   // Smooth Scroll for anchor links
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
@@ -29,8 +49,12 @@ document.addEventListener('DOMContentLoaded', () => {
           behavior: 'smooth'
         });
         // Close mobile nav if open
-        if (navLinks.classList.contains('active')) {
-          navLinks.classList.remove('active');
+        if (navLinks && navLinks.classList.contains('open')) {
+          navLinks.classList.remove('open');
+          if (hamburger) {
+            hamburger.setAttribute('aria-expanded', 'false');
+            hamburger.textContent = '☰';
+          }
         }
       }
     });
@@ -46,14 +70,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const observer = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('slide-up');
+        entry.target.classList.add('visible');
         observer.unobserve(entry.target);
       }
     });
   }, observerOptions);
 
   document.querySelectorAll('.card, .hero-content, .section-title').forEach(el => {
-    el.style.opacity = '0'; // Initial state before animation
+    el.classList.add('fade-in'); // Initial state before animation (see .fade-in in style.css)
     observer.observe(el);
   });
 
